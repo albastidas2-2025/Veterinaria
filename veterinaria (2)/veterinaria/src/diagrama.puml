@@ -1,0 +1,101 @@
+@startuml
+package modelo {
+  class Dueno {
+    - nombre: String
+    - cedula: String
+    - telefono: String
+    + getNombre(): String
+    + getCedula(): String
+    + getTelefono(): String
+    + setNombre(String): void
+    + setCedula(String): void
+    + setTelefono(String): void
+  }
+
+  class Mascota {
+    - nombre: String
+    - especie: String
+    - raza: String
+    - edad: int
+    - cedulaDueno: String
+    + getNombre(): String
+    + getEspecie(): String
+    + getRaza(): String
+    + getEdad(): int
+    + getCedulaDueno(): String
+    + setNombre(String): void
+    + setEspecie(String): void
+    + setRaza(String): void
+    + setEdad(int): void
+    + setCedulaDueno(String): void
+  }
+
+  class Consulta {
+    - nombreMascota: String
+    - fecha: String
+    - motivo: String
+    - diagnostico: String
+    - costo: double
+    + getNombreMascota(): String
+    + getFecha(): String
+    + getMotivo(): String
+    + getDiagnostico(): String
+    + getCosto(): double
+    + setNombreMascota(String): void
+    + setFecha(String): void
+    + setMotivo(String): void
+    + setDiagnostico(String): void
+    + setCosto(double): void
+  }
+}
+
+package logica {
+  class VeterinariaServicio {
+    - duenos: List<Dueno>
+    - mascotas: List<Mascota>
+    - consultas: List<Consulta>
+    + registrarDueno(String, String, String): String
+    + registrarMascota(String, String, String, String, String): String
+    + registrarConsulta(String, String, String, String, String): String
+    + listarMascotas(): String
+    + costoTotalMascota(String): String
+    + buscarDuenoPorCedula(String): Dueno
+    + buscarMascotaPorNombre(String): Mascota
+  }
+}
+
+package vista {
+  class Menu {
+    - servicio: VeterinariaServicio
+    + iniciar(): void
+  }
+  class PantallaRegistrarDueno {
+    + mostrar(Scanner, VeterinariaServicio): void
+  }
+  class PantallaRegistrarMascota {
+    + mostrar(Scanner, VeterinariaServicio): void
+  }
+  class PantallaRegistrarConsulta {
+    + mostrar(Scanner, VeterinariaServicio): void
+  }
+  class PantallaListarMascotas {
+    + mostrar(VeterinariaServicio): void
+  }
+  class PantallaCostoTotal {
+    + mostrar(Scanner, VeterinariaServicio): void
+  }
+}
+
+Dueno "1" --> "*" Mascota : tiene
+Mascota "1" --> "*" Consulta : tiene
+VeterinariaServicio ..> Dueno
+VeterinariaServicio ..> Mascota
+VeterinariaServicio ..> Consulta
+Menu --> VeterinariaServicio
+PantallaRegistrarDueno ..> VeterinariaServicio
+PantallaRegistrarMascota ..> VeterinariaServicio
+PantallaRegistrarConsulta ..> VeterinariaServicio
+PantallaListarMascotas ..> VeterinariaServicio
+PantallaCostoTotal ..> VeterinariaServicio
+
+@enduml
